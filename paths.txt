@@ -1,0 +1,149 @@
+# Try both bases: .\WorkersManaging\WorkersManaging  and  .\WorkersManaging
+$bases = @(
+  Join-Path (Get-Location) 'WorkersManaging\WorkersManaging',
+  Join-Path (Get-Location) 'WorkersManaging'
+)
+
+# relative paths within the web project
+$rel = @(
+'AdminManage\assets\avatars\face-1.jpg',
+'AdminManage\assets\avatars\face-2.jpg',
+'AdminManage\assets\avatars\face-3.jpg',
+'AdminManage\assets\avatars\face-4.jpg',
+'AdminManage\assets\avatars\face-5.jpg',
+'AdminManage\assets\avatars\face-6.jpg',
+'AdminManage\assets\avatars\face-7.jpg',
+'AdminManage\assets\avatars\face-8.jpg',
+'AdminManage\assets\images\qrcode.svg',
+'AdminManage\assets\products\p1.jpg',
+'AdminManage\assets\products\p2.jpg',
+'AdminManage\assets\products\p3.jpg',
+'AdminManage\assets\products\p4.jpg',
+'AdminManage\assets\brand\open-sans-v18-latin-700.eot',
+'AdminManage\assets\brand\open-sans-v18-latin-700.ttf',
+'AdminManage\assets\brand\open-sans-v18-latin-700.woff',
+'AdminManage\assets\icons\feather-sprite.svg',
+
+'AdminManage\auth-confirm.html',
+'AdminManage\auth-login-half.html',
+'AdminManage\auth-login.html',
+'AdminManage\auth-register.html',
+'AdminManage\auth-reset.html',
+'AdminManage\blank.html',
+'AdminManage\bootstrap-card.html',
+'AdminManage\bootstrap-theme.html',
+'AdminManage\buttons.html',
+'AdminManage\calendar.html',
+'AdminManage\cards.html',
+'AdminManage\chat.html',
+'AdminManage\content.html',
+'AdminManage\datatable.html',
+'AdminManage\editor.html',
+'AdminManage\email.html',
+'AdminManage\files.html',
+'AdminManage\forgot.html',
+'AdminManage\form-advanced.html',
+'AdminManage\form-elements.html',
+'AdminManage\form-layouts.html',
+'AdminManage\form-upload.html',
+'AdminManage\form-validation.html',
+'AdminManage\form-wizard.html',
+'AdminManage\icons.html',
+'AdminManage\index-boxed.html',
+'AdminManage\index-horizontal.html',
+'AdminManage\index-vertical.html',
+'AdminManage\kanban.html',
+'AdminManage\maps.html',
+'AdminManage\messages.html',
+'AdminManage\notifications.html',
+'AdminManage\page-404.html',
+'AdminManage\page-500.html',
+'AdminManage\pricing.html',
+'AdminManage\profile.html',
+'AdminManage\projects-board.html',
+'AdminManage\projects.html',
+'AdminManage\settings.html',
+'AdminManage\sign-in.html',
+'AdminManage\sign-up.html',
+'AdminManage\tables.html',
+'AdminManage\timeline.html',
+'AdminManage\typography.html',
+'AdminManage\ui-colors.html',
+'AdminManage\ui-general.html',
+'AdminManage\ui-icons.html',
+'AdminManage\ui-notifications.html',
+'AdminManage\ui-progress.html',
+'AdminManage\ui-slider.html',
+'AdminManage\ui-tabs-accordions.html',
+'AdminManage\ui-tooltips-popovers.html',
+
+'AdminManage\css\app-dark.css',
+'AdminManage\css\app-rtl.css',
+'AdminManage\css\app.css',
+'AdminManage\css\bootstrap-datepicker.css',
+'AdminManage\css\dataTables.bootstrap4.css',
+'AdminManage\css\daterangepicker.css',
+'AdminManage\css\dropzone.css',
+'AdminManage\css\fullcalendar.css',
+'AdminManage\css\jquery.steps.css',
+'AdminManage\css\select2.css',
+'AdminManage\css\smart_wizard.css',
+'AdminManage\css\smart_wizard_theme_arrows.css',
+'AdminManage\css\smart_wizard_theme_circles.css',
+'AdminManage\css\smart_wizard_theme_dots.css',
+'AdminManage\css\tempusdominus-bootstrap-4.css',
+
+'AdminManage\js\bootstrap-datepicker.min.js',
+'AdminManage\js\dataTables.bootstrap4.min.js',
+'AdminManage\js\datamaps-zoomto.js',
+'AdminManage\js\datamaps.all.min.js',
+'AdminManage\js\jquery.dataTables.min.js',
+'AdminManage\js\jquery.mask.min.js',
+'AdminManage\js\jquery.sparkline.min.js',
+'AdminManage\js\jquery.steps.min.js',
+'AdminManage\js\jquery.validate.min.js',
+'AdminManage\js\raphael.min.js',
+'AdminManage\js\select2.min.js',
+'AdminManage\js\jquery.countdown.min.js',
+'AdminManage\js\moment.min.js',
+'AdminManage\js\daterangepicker.js',
+'AdminManage\js\dropzone.min.js',
+'AdminManage\js\Chart.bundle.min.js',
+'AdminManage\js\Chart.min.js',
+'AdminManage\js\apexcharts.min.js',
+'AdminManage\js\fullcalendar.min.js',
+'AdminManage\js\gauge.min.js',
+'AdminManage\js\jquery.knob.min.js',
+'AdminManage\js\jquery.vmap.min.js',
+'AdminManage\js\jquery.vmap.world.js',
+'AdminManage\js\sortable.min.js',
+'AdminManage\js\traffic.js',
+
+'AdminManage\.DS_Store',
+'App_Code\DBContext.cs',
+'App_Code\Utils.cs',
+'Handlers\UploadHandler.cs',
+'Api\TestController.cs'
+)
+
+$deleted = 0
+$checked  = 0
+
+foreach($base in $bases){
+  foreach($r in $rel){
+    $p = Join-Path $base $r
+    if(Test-Path -LiteralPath $p -PathType Leaf){
+      Remove-Item -LiteralPath $p -Force
+      Write-Host "Deleted: $p"
+      $deleted++
+    }
+    $checked++
+  }
+}
+
+Write-Host "Checked $checked paths. Deleted $deleted files."
+
+# remove empty dirs afterward
+Get-ChildItem -Path . -Directory -Recurse |
+  Where-Object { ($_.GetFileSystemInfos().Count -eq 0) } |
+  Remove-Item -Force

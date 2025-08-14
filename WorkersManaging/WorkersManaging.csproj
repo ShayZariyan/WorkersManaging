@@ -1,0 +1,385 @@
+﻿<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.TypeScript.MSBuild.5.9.2\build\Microsoft.TypeScript.MSBuild.props" Condition="Exists('..\packages\Microsoft.TypeScript.MSBuild.5.9.2\build\Microsoft.TypeScript.MSBuild.props')" />
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{311C6526-8582-4791-92C4-093A87A70BED}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>WorkersManaging</RootNamespace>
+    <AssemblyName>WorkersManaging</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress>false</Use64BitIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="AdminManage\AdminMaster.aspx" />
+    <Content Include="AdminManage\assets\images\logo.svg" />
+    <Content Include="AdminManage\css\apexcharts.css" />
+    <Content Include="AdminManage\css\app-dark.css" />
+    <Content Include="AdminManage\css\app-light.css" />
+    <Content Include="AdminManage\css\app-rtl.css" />
+    <Content Include="AdminManage\css\bootstrap-datepicker.css" />
+    <Content Include="AdminManage\css\dataTables.bootstrap4.css" />
+    <Content Include="AdminManage\css\daterangepicker.css" />
+    <Content Include="AdminManage\css\dropzone.css" />
+    <Content Include="AdminManage\css\dropzone.min.css" />
+    <Content Include="AdminManage\css\feather.css" />
+    <Content Include="AdminManage\css\fullcalendar.css" />
+    <Content Include="AdminManage\css\jquery.steps.css" />
+    <Content Include="AdminManage\css\jquery.timepicker.css" />
+    <Content Include="AdminManage\css\perfect-scrollbar.css" />
+    <Content Include="AdminManage\css\quill.snow.css" />
+    <Content Include="AdminManage\css\select2-bootstrap4.css" />
+    <Content Include="AdminManage\css\select2.css" />
+    <Content Include="AdminManage\css\simplebar.css" />
+    <Content Include="AdminManage\css\uppy.min.css" />
+    <Content Include="AdminManage\fonts\feather.svg" />
+    <Content Include="AdminManage\js\apexcharts.custom.js" />
+    <Content Include="AdminManage\js\apexcharts.min.js" />
+    <Content Include="AdminManage\js\apps.js" />
+    <Content Include="AdminManage\js\bootstrap-datepicker.min.js" />
+    <Content Include="AdminManage\js\bootstrap.min.js" />
+    <Content Include="AdminManage\js\Chart.min.js" />
+    <Content Include="AdminManage\js\config.js" />
+    <Content Include="AdminManage\js\d3.min.js" />
+    <Content Include="AdminManage\js\datamaps-zoomto.js" />
+    <Content Include="AdminManage\js\datamaps.all.min.js" />
+    <Content Include="AdminManage\js\datamaps.custom.js" />
+    <Content Include="AdminManage\js\dataTables.bootstrap4.min.js" />
+    <Content Include="AdminManage\js\daterangepicker.js" />
+    <Content Include="AdminManage\js\dropzone.min.js" />
+    <Content Include="AdminManage\js\fullcalendar.custom.js" />
+    <Content Include="AdminManage\js\fullcalendar.js" />
+    <Content Include="AdminManage\js\gauge.min.js" />
+    <Content Include="AdminManage\js\jquery.dataTables.min.js" />
+    <Content Include="AdminManage\js\jquery.mask.min.js" />
+    <Content Include="AdminManage\js\jquery.min.js" />
+    <Content Include="AdminManage\js\jquery.sparkline.min.js" />
+    <Content Include="AdminManage\js\jquery.steps.min.js" />
+    <Content Include="AdminManage\js\jquery.stickOnScroll.js" />
+    <Content Include="AdminManage\js\jquery.timepicker.js" />
+    <Content Include="AdminManage\js\jquery.validate.min.js" />
+    <Content Include="AdminManage\js\moment.min.js" />
+    <Content Include="AdminManage\js\perfect-scrollbar.min.js" />
+    <Content Include="AdminManage\js\popper.min.js" />
+    <Content Include="AdminManage\js\quill.min.js" />
+    <Content Include="AdminManage\js\select2.min.js" />
+    <Content Include="AdminManage\js\simplebar.min.js" />
+    <Content Include="AdminManage\js\tinycolor-min.js" />
+    <Content Include="AdminManage\js\topojson.min.js" />
+    <Content Include="AdminManage\js\uppy.min.js" />
+    <Content Include="AdminManage\Login.aspx" />
+    <Content Include="AdminManage\tinymce\icons\default\icons.min.js" />
+    <Content Include="AdminManage\tinymce\models\dom\model.min.js" />
+    <Content Include="AdminManage\tinymce\plugins\accordion\plugin.min.js" />
+    <Content Include="AdminManage\tinymce\plugins\advlist\plugin.min.js" />
+    <Content Include="AdminManage\tinymce\plugins\anchor\plugin.min.js" />
+    <Content Include="AdminManage\tinymce\plugins\autolink\plugin.min.js" />
+    <Content Include="AdminManage\tinymce\plugins\autoresize\plugin.min.js" />
+    <Content Include="AdminManage\tinymce\plugins\autosave\plugin.min.js" />
+    <Content Include="AdminManage\tinymce\plugins\charmap\plugin.min.js" />
+    <Content Include="AdminManage\tinymce\plugins\codesample\plugin.min.js" />
+    <Content Include="AdminManage\tinymce\plugins\code\plugin.min.js" />
+    <Content Include="AdminManage\tinymce\plugins\directionality\plugin.min.js" />
+    <Content Include="AdminManage\tinymce\plugins\emoticons\js\emojiimages.js" />
+    <Content Include="AdminManage\tinymce\plugins\emoticons\js\emojiimages.min.js" />
+    <Content Include="AdminManage\tinymce\plugins\emoticons\js\emojis.js" />
+    <Content Include="AdminManage\tinymce\plugins\emoticons\js\emojis.min.js" />
+    <Content Include="AdminManage\tinymce\plugins\emoticons\plugin.min.js" />
+    <Content Include="AdminManage\tinymce\plugins\fullscreen\plugin.min.js" />
+    <Content Include="AdminManage\tinymce\plugins\help\js\i18n\keynav\ar.js" />
+    <Content Include="AdminManage\tinymce\plugins\help\js\i18n\keynav\bg_BG.js" />
+    <Content Include="AdminManage\tinymce\plugins\help\js\i18n\keynav\ca.js" />
+    <Content Include="AdminManage\tinymce\plugins\help\js\i18n\keynav\cs.js" />
+    <Content Include="AdminManage\tinymce\plugins\help\js\i18n\keynav\da.js" />
+    <Content Include="AdminManage\tinymce\plugins\help\js\i18n\keynav\de.js" />
+    <Content Include="AdminManage\tinymce\plugins\help\js\i18n\keynav\el.js" />
+    <Content Include="AdminManage\tinymce\plugins\help\js\i18n\keynav\en.js" />
+    <Content Include="AdminManage\tinymce\plugins\help\js\i18n\keynav\es.js" />
+    <Content Include="AdminManage\tinymce\plugins\help\js\i18n\keynav\eu.js" />
+    <Content Include="AdminManage\tinymce\plugins\help\js\i18n\keynav\fa.js" />
+    <Content Include="AdminManage\tinymce\plugins\help\js\i18n\keynav\fi.js" />
+    <Content Include="AdminManage\tinymce\plugins\help\js\i18n\keynav\fr_FR.js" />
+    <Content Include="AdminManage\tinymce\plugins\help\js\i18n\keynav\he_IL.js" />
+    <Content Include="AdminManage\tinymce\plugins\help\js\i18n\keynav\hi.js" />
+    <Content Include="AdminManage\tinymce\plugins\help\js\i18n\keynav\hr.js" />
+    <Content Include="AdminManage\tinymce\plugins\help\js\i18n\keynav\hu_HU.js" />
+    <Content Include="AdminManage\tinymce\plugins\help\js\i18n\keynav\id.js" />
+    <Content Include="AdminManage\tinymce\plugins\help\js\i18n\keynav\it.js" />
+    <Content Include="AdminManage\tinymce\plugins\help\js\i18n\keynav\ja.js" />
+    <Content Include="AdminManage\tinymce\plugins\help\js\i18n\keynav\kk.js" />
+    <Content Include="AdminManage\tinymce\plugins\help\js\i18n\keynav\ko_KR.js" />
+    <Content Include="AdminManage\tinymce\plugins\help\js\i18n\keynav\ms.js" />
+    <Content Include="AdminManage\tinymce\plugins\help\js\i18n\keynav\nb_NO.js" />
+    <Content Include="AdminManage\tinymce\plugins\help\js\i18n\keynav\nl.js" />
+    <Content Include="AdminManage\tinymce\plugins\help\js\i18n\keynav\pl.js" />
+    <Content Include="AdminManage\tinymce\plugins\help\js\i18n\keynav\pt_BR.js" />
+    <Content Include="AdminManage\tinymce\plugins\help\js\i18n\keynav\pt_PT.js" />
+    <Content Include="AdminManage\tinymce\plugins\help\js\i18n\keynav\ro.js" />
+    <Content Include="AdminManage\tinymce\plugins\help\js\i18n\keynav\ru.js" />
+    <Content Include="AdminManage\tinymce\plugins\help\js\i18n\keynav\sk.js" />
+    <Content Include="AdminManage\tinymce\plugins\help\js\i18n\keynav\sl_SI.js" />
+    <Content Include="AdminManage\tinymce\plugins\help\js\i18n\keynav\sv_SE.js" />
+    <Content Include="AdminManage\tinymce\plugins\help\js\i18n\keynav\th_TH.js" />
+    <Content Include="AdminManage\tinymce\plugins\help\js\i18n\keynav\tr.js" />
+    <Content Include="AdminManage\tinymce\plugins\help\js\i18n\keynav\uk.js" />
+    <Content Include="AdminManage\tinymce\plugins\help\js\i18n\keynav\vi.js" />
+    <Content Include="AdminManage\tinymce\plugins\help\js\i18n\keynav\zh_CN.js" />
+    <Content Include="AdminManage\tinymce\plugins\help\js\i18n\keynav\zh_TW.js" />
+    <Content Include="AdminManage\tinymce\plugins\help\plugin.min.js" />
+    <Content Include="AdminManage\tinymce\plugins\image\plugin.min.js" />
+    <Content Include="AdminManage\tinymce\plugins\importcss\plugin.min.js" />
+    <Content Include="AdminManage\tinymce\plugins\insertdatetime\plugin.min.js" />
+    <Content Include="AdminManage\tinymce\plugins\link\plugin.min.js" />
+    <Content Include="AdminManage\tinymce\plugins\lists\plugin.min.js" />
+    <Content Include="AdminManage\tinymce\plugins\media\plugin.min.js" />
+    <Content Include="AdminManage\tinymce\plugins\nonbreaking\plugin.min.js" />
+    <Content Include="AdminManage\tinymce\plugins\pagebreak\plugin.min.js" />
+    <Content Include="AdminManage\tinymce\plugins\preview\plugin.min.js" />
+    <Content Include="AdminManage\tinymce\plugins\quickbars\plugin.min.js" />
+    <Content Include="AdminManage\tinymce\plugins\save\plugin.min.js" />
+    <Content Include="AdminManage\tinymce\plugins\searchreplace\plugin.min.js" />
+    <Content Include="AdminManage\tinymce\plugins\table\plugin.min.js" />
+    <Content Include="AdminManage\tinymce\plugins\visualblocks\plugin.min.js" />
+    <Content Include="AdminManage\tinymce\plugins\visualchars\plugin.min.js" />
+    <Content Include="AdminManage\tinymce\plugins\wordcount\plugin.min.js" />
+    <Content Include="AdminManage\tinymce\skins\content\dark\content.js" />
+    <Content Include="AdminManage\tinymce\skins\content\dark\content.min.css" />
+    <Content Include="AdminManage\tinymce\skins\content\default\content.js" />
+    <Content Include="AdminManage\tinymce\skins\content\default\content.min.css" />
+    <Content Include="AdminManage\tinymce\skins\content\document\content.js" />
+    <Content Include="AdminManage\tinymce\skins\content\document\content.min.css" />
+    <Content Include="AdminManage\tinymce\skins\content\tinymce-5-dark\content.js" />
+    <Content Include="AdminManage\tinymce\skins\content\tinymce-5-dark\content.min.css" />
+    <Content Include="AdminManage\tinymce\skins\content\tinymce-5\content.js" />
+    <Content Include="AdminManage\tinymce\skins\content\tinymce-5\content.min.css" />
+    <Content Include="AdminManage\tinymce\skins\content\writer\content.js" />
+    <Content Include="AdminManage\tinymce\skins\content\writer\content.min.css" />
+    <Content Include="AdminManage\tinymce\skins\ui\oxide-dark\content.inline.js" />
+    <Content Include="AdminManage\tinymce\skins\ui\oxide-dark\content.inline.min.css" />
+    <Content Include="AdminManage\tinymce\skins\ui\oxide-dark\content.js" />
+    <Content Include="AdminManage\tinymce\skins\ui\oxide-dark\content.min.css" />
+    <Content Include="AdminManage\tinymce\skins\ui\oxide-dark\skin.js" />
+    <Content Include="AdminManage\tinymce\skins\ui\oxide-dark\skin.min.css" />
+    <Content Include="AdminManage\tinymce\skins\ui\oxide-dark\skin.shadowdom.js" />
+    <Content Include="AdminManage\tinymce\skins\ui\oxide-dark\skin.shadowdom.min.css" />
+    <Content Include="AdminManage\tinymce\skins\ui\oxide\content.inline.js" />
+    <Content Include="AdminManage\tinymce\skins\ui\oxide\content.inline.min.css" />
+    <Content Include="AdminManage\tinymce\skins\ui\oxide\content.js" />
+    <Content Include="AdminManage\tinymce\skins\ui\oxide\content.min.css" />
+    <Content Include="AdminManage\tinymce\skins\ui\oxide\skin.js" />
+    <Content Include="AdminManage\tinymce\skins\ui\oxide\skin.min.css" />
+    <Content Include="AdminManage\tinymce\skins\ui\oxide\skin.shadowdom.js" />
+    <Content Include="AdminManage\tinymce\skins\ui\oxide\skin.shadowdom.min.css" />
+    <Content Include="AdminManage\tinymce\skins\ui\tinymce-5-dark\content.inline.js" />
+    <Content Include="AdminManage\tinymce\skins\ui\tinymce-5-dark\content.inline.min.css" />
+    <Content Include="AdminManage\tinymce\skins\ui\tinymce-5-dark\content.js" />
+    <Content Include="AdminManage\tinymce\skins\ui\tinymce-5-dark\content.min.css" />
+    <Content Include="AdminManage\tinymce\skins\ui\tinymce-5-dark\skin.js" />
+    <Content Include="AdminManage\tinymce\skins\ui\tinymce-5-dark\skin.min.css" />
+    <Content Include="AdminManage\tinymce\skins\ui\tinymce-5-dark\skin.shadowdom.js" />
+    <Content Include="AdminManage\tinymce\skins\ui\tinymce-5-dark\skin.shadowdom.min.css" />
+    <Content Include="AdminManage\tinymce\skins\ui\tinymce-5\content.inline.js" />
+    <Content Include="AdminManage\tinymce\skins\ui\tinymce-5\content.inline.min.css" />
+    <Content Include="AdminManage\tinymce\skins\ui\tinymce-5\content.js" />
+    <Content Include="AdminManage\tinymce\skins\ui\tinymce-5\content.min.css" />
+    <Content Include="AdminManage\tinymce\skins\ui\tinymce-5\skin.js" />
+    <Content Include="AdminManage\tinymce\skins\ui\tinymce-5\skin.min.css" />
+    <Content Include="AdminManage\tinymce\skins\ui\tinymce-5\skin.shadowdom.js" />
+    <Content Include="AdminManage\tinymce\skins\ui\tinymce-5\skin.shadowdom.min.css" />
+    <Content Include="AdminManage\tinymce\themes\silver\theme.min.js" />
+    <Content Include="AdminManage\tinymce\tinymce.min.js" />
+    <Content Include="AdminManage\Default.aspx" />
+    <Content Include="AdminManage\ManageEmployees.aspx" />
+    <Content Include="AdminManage\EmployeeEdit.aspx" />
+    <Content Include="AdminManage\EmployeeDashboard.aspx" />
+    <Content Include="AdminManage\ManageDashboard.aspx" />
+    <Content Include="Web.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AdminManage\AdminMaster.aspx.cs">
+      <DependentUpon>AdminMaster.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AdminManage\AdminMaster.aspx.designer.cs">
+      <DependentUpon>AdminMaster.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AdminManage\AdminMaster.Master.cs">
+      <DependentUpon>AdminMaster.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AdminManage\AdminMaster.Master.designer.cs">
+      <DependentUpon>AdminMaster.Master</DependentUpon>
+    </Compile>
+    <Compile Include="AdminManage\Login.aspx.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AdminManage\Login.aspx.designer.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AdminManage\Default.aspx.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AdminManage\Default.aspx.designer.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AdminManage\ManageEmployees.aspx.cs">
+      <DependentUpon>ManageEmployees.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AdminManage\ManageEmployees.aspx.designer.cs">
+      <DependentUpon>ManageEmployees.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AdminManage\EmployeeEdit.aspx.cs">
+      <DependentUpon>EmployeeEdit.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AdminManage\EmployeeEdit.aspx.designer.cs">
+      <DependentUpon>EmployeeEdit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AdminManage\EmployeeDashboard.aspx.cs">
+      <DependentUpon>EmployeeDashboard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AdminManage\EmployeeDashboard.aspx.designer.cs">
+      <DependentUpon>EmployeeDashboard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AdminManage\ManageDashboard.aspx.cs">
+      <DependentUpon>ManageDashboard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AdminManage\ManageDashboard.aspx.designer.cs">
+      <DependentUpon>ManageDashboard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="App_Code\BLL\Employee.cs" />
+    <Compile Include="App_Code\BLL\WorkHour.cs" />
+    <Compile Include="App_Code\BLL\SalaryCalc.cs" />
+    <Compile Include="App_Code\DAL\EmployeeDAL.cs" />
+    <Compile Include="App_Code\DAL\WorkHourDAL.cs" />
+    <Compile Include="App_Code\DBContext.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="AdminManage\AdminMaster.Master" />
+    <Content Include="AdminManage\.DS_Store" />
+    <Content Include="AdminManage\data\contacts.json" />
+    <Content Include="AdminManage\data\eu.topo.json" />
+    <Content Include="AdminManage\fonts\feather.eot" />
+    <Content Include="AdminManage\fonts\feather.ttf" />
+    <Content Include="AdminManage\fonts\feather.woff" />
+    <Content Include="AdminManage\tinymce\langs\README.md" />
+    <Content Include="AdminManage\tinymce\license.md" />
+    <None Include="packages.config" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <TypeScriptCompile Include="AdminManage\tinymce\tinymce.d.ts" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{4A0DDDB5-7A95-4FBF-97CC-616D07737A77}" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>26437</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:26437/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.TypeScript.MSBuild.5.9.2\build\Microsoft.TypeScript.MSBuild.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.TypeScript.MSBuild.5.9.2\build\Microsoft.TypeScript.MSBuild.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.TypeScript.MSBuild.5.9.2\build\Microsoft.TypeScript.MSBuild.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.TypeScript.MSBuild.5.9.2\build\Microsoft.TypeScript.MSBuild.targets'))" />
+  </Target>
+  <Import Project="..\packages\Microsoft.TypeScript.MSBuild.5.9.2\build\Microsoft.TypeScript.MSBuild.targets" Condition="Exists('..\packages\Microsoft.TypeScript.MSBuild.5.9.2\build\Microsoft.TypeScript.MSBuild.targets')" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>
